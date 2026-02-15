@@ -1,0 +1,72 @@
+/**
+ * Call to Action Block Styles
+ */
+
+.oblivion-cta {
+    padding: 60px 40px;
+    border-radius: 12px;
+    margin: 40px 0;
+    text-align: center;
+    color: white;
+
+    &__content {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    &__title {
+        font-size: 36px;
+        font-weight: bold;
+        margin: 0 0 16px 0;
+        line-height: 1.2;
+        color: white;
+    }
+
+    &__description {
+        font-size: 18px;
+        margin: 0 0 32px 0;
+        line-height: 1.6;
+        opacity: 0.95;
+        color: white;
+    }
+
+    &__button {
+        display: inline-block;
+        padding: 16px 32px;
+        background-color: white;
+        color: #1f2937;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            color: #1f2937;
+            text-decoration: none;
+        }
+    }
+}
+
+// Responsive styles
+@media (max-width: 768px) {
+    .oblivion-cta {
+        padding: 40px 24px;
+
+        &__title {
+            font-size: 28px;
+        }
+
+        &__description {
+            font-size: 16px;
+        }
+
+        &__button {
+            padding: 14px 28px;
+            font-size: 15px;
+        }
+    }
+}

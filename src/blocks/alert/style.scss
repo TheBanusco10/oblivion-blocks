@@ -1,0 +1,52 @@
+/**
+ * Alert Block Styles
+ */
+
+.oblivion-alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-radius: 8px;
+    border-left: 4px solid;
+    margin: 20px 0;
+    font-size: 16px;
+
+    &__icon {
+        font-size: 20px;
+        font-weight: bold;
+        flex-shrink: 0;
+    }
+
+    &__message {
+        flex: 1;
+    }
+
+    // Info variant
+    &--info {
+        background-color: #e3f2fd;
+        border-color: #2196f3;
+        color: #1565c0;
+    }
+
+    // Success variant
+    &--success {
+        background-color: #e8f5e9;
+        border-color: #4caf50;
+        color: #2e7d32;
+    }
+
+    // Warning variant
+    &--warning {
+        background-color: #fff3e0;
+        border-color: #ff9800;
+        color: #e65100;
+    }
+
+    // Error variant
+    &--error {
+        background-color: #ffebee;
+        border-color: #f44336;
+        color: #c62828;
+    }
+}

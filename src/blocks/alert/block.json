@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "oblivion/alert",
+  "version": "1.0.0",
+  "title": "Alert",
+  "category": "oblivion-blocks",
+  "icon": "warning",
+  "description": "Display an alert message with different styles",
+  "keywords": ["alert", "message", "notification"],
+  "textdomain": "oblivion-blocks",
+  "attributes": {
+    "message": {
+      "type": "string",
+      "default": "This is an alert message"
+    },
+    "type": {
+      "type": "string",
+      "default": "info",
+      "enum": ["info", "success", "warning", "error"]
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "example": {
+    "attributes": {
+      "message": "This is a sample alert",
+      "type": "info"
+    }
+  }
+}
