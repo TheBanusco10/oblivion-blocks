@@ -11,7 +11,12 @@
     "packages-update": "wp-scripts packages-update"
   },
   "devDependencies": {
-    "@wordpress/scripts": "^27.0.0"
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/wordpress__block-editor": "^15.0.0",
+    "@types/wordpress__blocks": "^15.10.0",
+    "@wordpress/scripts": "^27.0.0",
+    "typescript": "^5.9.3"
   },
   "dependencies": {
     "@wordpress/block-editor": "^12.0.0",

@@ -3,8 +3,20 @@
  */
 
 import { useBlockProps } from "@wordpress/block-editor";
+import { BlockEditProps } from "@wordpress/blocks";
 
-const save = ({ attributes }) => {
+interface Testimonial {
+  name: string;
+  testimonial: string;
+  rating: number;
+}
+
+interface TestimonialsAttributes {
+  title: string;
+  testimonials: Testimonial[];
+}
+
+const Save: React.FC<BlockEditProps<TestimonialsAttributes>> = ({ attributes }) => {
   const { title, testimonials } = attributes;
 
   const blockProps = useBlockProps.save();
@@ -22,4 +34,4 @@ const save = ({ attributes }) => {
   );
 };
 
-export default save;
+export default Save;

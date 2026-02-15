@@ -4,6 +4,6 @@ module.exports = {
   ...defaultConfig,
   resolve: {
     ...defaultConfig.resolve,
-    extensions: [".js", ".jsx", ".json"],
+    extensions: [".ts", ".tsx", ".js", ".jsx", ".json"],
   },
 };

@@ -2,10 +2,19 @@
  * Save Function - Call to Action Block
  */
 import { useBlockProps } from '@wordpress/block-editor';
+import { BlockSaveProps } from '@wordpress/blocks';
 
-const save = ({ attributes }) => {
+interface CallToActionAttributes {
+    title: string;
+    description: string;
+    buttonText: string;
+    buttonUrl: string;
+    backgroundColor: string;
+}
+
+const Save: React.FC<BlockSaveProps<CallToActionAttributes>> = ({ attributes }) => {
     const { title, description, buttonText, buttonUrl, backgroundColor } = attributes;
-    
+
     const blockProps = useBlockProps.save({
         className: 'oblivion-cta',
         style: {
@@ -26,4 +35,4 @@ const save = ({ attributes }) => {
     );
 };
 
-export default save;
+export default Save;

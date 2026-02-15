@@ -1,13 +1,22 @@
 /**
  * Edit Component - Call to Action Block
  */
-import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
-import { PanelBody, TextControl, ColorPicker } from '@wordpress/components';
+import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
+import { BlockEditProps } from '@wordpress/blocks';
+import { ColorPicker, PanelBody, TextControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
-const Edit = ({ attributes, setAttributes }) => {
+interface CallToActionAttributes {
+    title: string;
+    description: string;
+    buttonText: string;
+    buttonUrl: string;
+    backgroundColor: string;
+}
+
+const Edit: React.FC<BlockEditProps<CallToActionAttributes>> = ({ attributes, setAttributes }) => {
     const { title, description, buttonText, buttonUrl, backgroundColor } = attributes;
-    
+
     const blockProps = useBlockProps({
         className: 'oblivion-cta',
         style: {
@@ -45,7 +54,7 @@ const Edit = ({ attributes, setAttributes }) => {
                     <p>{__('Background Color', 'oblivion-blocks')}</p>
                     <ColorPicker
                         color={backgroundColor}
-                        onChangeComplete={(color) => setAttributes({ backgroundColor: color.hex })}
+                        onChange={(color) => setAttributes({ backgroundColor: color })}
                     />
                 </PanelBody>
             </InspectorControls>
@@ -54,8 +63,8 @@ const Edit = ({ attributes, setAttributes }) => {
                 <div className="oblivion-cta__content">
                     <h2 className="oblivion-cta__title">{title}</h2>
                     <p className="oblivion-cta__description">{description}</p>
-                    <a 
-                        href={buttonUrl} 
+                    <a
+                        href={buttonUrl}
                         className="oblivion-cta__button"
                         onClick={(e) => e.preventDefault()}
                     >

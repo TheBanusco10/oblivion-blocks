@@ -4,9 +4,21 @@
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, TextControl, SelectControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
+import type { BlockEditProps } from '@wordpress/blocks';
 
-const Edit = ({ attributes, setAttributes }) => {
+// Define las interfaces para los atributos
+interface AlertAttributes {
+    message: string;
+    type: 'info' | 'success' | 'warning' | 'error';
+}
+
+// Tipado del componente
+const Edit: React.FC<BlockEditProps<AlertAttributes>> = ({
+    attributes,
+    setAttributes
+}) => {
     const { message, type } = attributes;
+
     const blockProps = useBlockProps({
         className: `oblivion-alert oblivion-alert--${type}`,
     });
@@ -24,7 +36,9 @@ const Edit = ({ attributes, setAttributes }) => {
                             { label: __('Warning', 'oblivion-blocks'), value: 'warning' },
                             { label: __('Error', 'oblivion-blocks'), value: 'error' },
                         ]}
-                        onChange={(newType) => setAttributes({ type: newType })}
+                        onChange={(newType) => setAttributes({
+                            type: newType as AlertAttributes['type']
+                        })}
                     />
                     <TextControl
                         label={__('Message', 'oblivion-blocks')}
